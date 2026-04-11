@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fakturo — Activation de votre abonnement</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Activation Fakturo</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #f0f4ff;
+      background: #F5F7FA;
+      color: #1A202C;
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -18,13 +19,14 @@
     }
 
     .card {
-      background: #fff;
+      background: #ffffff;
+      border: 1px solid #E8ECF0;
       border-radius: 16px;
       padding: 40px 32px;
-      max-width: 520px;
+      max-width: 480px;
       width: 100%;
-      box-shadow: 0 4px 24px rgba(30, 107, 255, 0.10);
       text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
     }
 
     .logo {
@@ -35,254 +37,273 @@
       letter-spacing: -0.5px;
     }
 
-    .plan-badge {
-      display: inline-block;
-      background: #e8efff;
-      color: #1E6BFF;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 20px;
-      margin-bottom: 28px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    h1 {
-      font-size: 22px;
-      font-weight: 700;
-      color: #1a1a2e;
-      margin-bottom: 8px;
-    }
+    .logo span { color: #1A202C; }
 
     .subtitle {
-      font-size: 15px;
-      color: #6b7280;
+      font-size: 14px;
+      color: #9BA5B0;
       margin-bottom: 32px;
     }
 
-    .code-box {
-      background: #f0f4ff;
-      border: 2px solid #c7d7fe;
-      border-radius: 12px;
-      padding: 20px 16px;
-      margin-bottom: 16px;
+    .success-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(0, 200, 150, 0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
     }
+
+    .success-icon svg { color: #00C896; }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1A202C;
+      margin-bottom: 8px;
+    }
+
+    .plan-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 28px;
+    }
+
+    .plan-badge.starter { background: rgba(30,107,255,0.10); color: #1E6BFF; }
+    .plan-badge.pro     { background: rgba(0,200,150,0.12);  color: #00C896; }
 
     .code-label {
       font-size: 12px;
       font-weight: 600;
-      color: #6b7280;
+      color: #9BA5B0;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       margin-bottom: 10px;
     }
 
-    .code-value {
+    .code-box {
+      background: #EBF3FF;
+      border: 1px solid #1E6BFF;
+      border-radius: 10px;
+      padding: 16px 12px;
       font-family: 'Courier New', Courier, monospace;
-      font-size: 14px;
-      font-weight: 700;
-      color: #1E6BFF;
+      font-size: 13px;
+      font-weight: 600;
+      color: #1A202C;
       word-break: break-all;
-      line-height: 1.5;
+      margin-bottom: 16px;
+      user-select: all;
     }
 
-    .copy-btn {
+    .btn-copy {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
+      height: 48px;
       background: #1E6BFF;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 14px 20px;
-      font-size: 16px;
+      color: #ffffff;
+      font-size: 15px;
       font-weight: 600;
+      border: none;
+      border-radius: 12px;
       cursor: pointer;
-      transition: background 0.2s;
-      margin-bottom: 32px;
+      transition: background 0.15s ease;
+      margin-bottom: 28px;
     }
 
-    .copy-btn:hover { background: #1557d6; }
-    .copy-btn.copied { background: #16a34a; }
+    .btn-copy:hover  { background: #1558D6; }
+    .btn-copy:active { background: #1044B8; }
+    .btn-copy.copied { background: #00C896; }
 
     .steps {
-      background: #f9fafb;
-      border-radius: 12px;
-      padding: 20px;
       text-align: left;
+      background: #F5F7FA;
+      border-radius: 10px;
+      padding: 20px;
       margin-bottom: 24px;
     }
 
-    .steps-title {
-      font-size: 14px;
+    .steps h2 {
+      font-size: 13px;
       font-weight: 700;
-      color: #1a1a2e;
+      color: #4A5568;
       margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
     .step {
       display: flex;
       gap: 12px;
-      align-items: flex-start;
       margin-bottom: 12px;
+      align-items: flex-start;
     }
 
     .step:last-child { margin-bottom: 0; }
 
     .step-num {
       flex-shrink: 0;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       background: #1E6BFF;
-      color: #fff;
+      color: #ffffff;
       border-radius: 50%;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
+      margin-top: 1px;
     }
 
     .step-text {
-      font-size: 14px;
-      color: #374151;
+      font-size: 13px;
+      color: #4A5568;
       line-height: 1.5;
     }
 
-    .step-text strong { color: #1a1a2e; }
+    .step-text strong { color: #1A202C; }
 
     .support {
-      font-size: 13px;
-      color: #9ca3af;
+      font-size: 12px;
+      color: #9BA5B0;
     }
 
-    .error-state { display: none; }
-    .error-state .icon { font-size: 48px; margin-bottom: 16px; }
-    .error-state h1 { color: #dc2626; }
+    .support a { color: #1E6BFF; text-decoration: none; }
+    .support a:hover { text-decoration: underline; }
+
+    .error-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(229,62,62,0.10);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    h1.error { color: #E53E3E; }
+
+    .error-msg {
+      font-size: 14px;
+      color: #4A5568;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 400px) {
+      .card { padding: 28px 20px; }
+      .code-box { font-size: 11px; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
+<div class="card" id="card"><!-- contenu injecté par JS --></div>
 
-    <!-- Success state -->
-    <div id="success-state">
-      <div class="logo">Fakturo</div>
-      <div class="plan-badge" id="plan-badge">Abonnement</div>
+<script>
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  var code   = params.get('code');
+  var plan   = (params.get('plan') || '').toLowerCase();
+  var card   = document.getElementById('card');
 
-      <h1>Paiement confirmé !</h1>
-      <p class="subtitle">Copiez votre code d'activation et retournez dans l'application.</p>
+  var planLabel = plan === 'pro' ? 'Pro' : 'Starter';
+  var planClass = plan === 'pro' ? 'pro' : 'starter';
 
-      <div class="code-box">
-        <div class="code-label">Votre code d'activation</div>
-        <div class="code-value" id="code-display">Chargement…</div>
-      </div>
+  var header = '<div class="logo">Faktur<span>o</span></div>'
+             + '<p class="subtitle">Facturation électronique française</p>';
 
-      <button class="copy-btn" id="copy-btn" onclick="copyCode()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <rect x="9" y="9" width="13" height="13" rx="2"/>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-        </svg>
-        Copier le code
-      </button>
+  if (!code) {
+    card.innerHTML = header
+      + '<div class="error-icon">'
+      +   '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E53E3E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'
+      +     '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'
+      +   '</svg>'
+      + '</div>'
+      + '<h1 class="error">Code introuvable</h1>'
+      + '<p class="error-msg">Aucun code d\'activation n\'a pu être récupéré.<br>Cela peut arriver si vous avez accédé à cette page directement sans passer par Stripe.</p>'
+      + '<p class="support">Besoin d\'aide ? Contactez-nous à <a href="mailto:support@fakturo.fr">support@fakturo.fr</a> en indiquant votre email de paiement.</p>';
+    return;
+  }
 
-      <div class="steps">
-        <div class="steps-title">Comment activer votre abonnement</div>
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-text">Retournez dans l'application <strong>Fakturo</strong></div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-text">Allez dans <strong>Paramètres → Abonnement</strong></div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-text">Appuyez sur <strong>"J'ai un code d'activation"</strong></div>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-text">Collez le code et validez — votre plan est activé !</div>
-        </div>
-      </div>
+  card.innerHTML = header
+    + '<div class="success-icon">'
+    +   '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00C896" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'
+    +     '<path d="M20 6L9 17l-5-5"/>'
+    +   '</svg>'
+    + '</div>'
+    + '<h1>Paiement confirmé !</h1>'
+    + '<span class="plan-badge ' + planClass + '">Plan ' + planLabel + '</span>'
+    + '<p class="code-label">Votre code d\'activation</p>'
+    + '<div class="code-box" id="code-value">' + escapeHtml(code) + '</div>'
+    + '<button class="btn-copy" id="btn-copy" onclick="copyCode()">'
+    +   '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'
+    +     '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'
+    +   '</svg>'
+    +   '<span id="btn-label">Copier le code</span>'
+    + '</button>'
+    + '<div class="steps">'
+    +   '<h2>Retour dans Fakturo</h2>'
+    +   '<div class="step"><div class="step-num">1</div><p class="step-text">Ouvrez <strong>Fakturo</strong> sur votre téléphone</p></div>'
+    +   '<div class="step"><div class="step-num">2</div><p class="step-text">Allez dans <strong>Paramètres → Abonnement</strong></p></div>'
+    +   '<div class="step"><div class="step-num">3</div><p class="step-text">Appuyez sur <strong>« J\'ai un code d\'activation »</strong></p></div>'
+    +   '<div class="step"><div class="step-num">4</div><p class="step-text">Collez votre code et sélectionnez le plan <strong>' + planLabel + '</strong></p></div>'
+    +   '<div class="step"><div class="step-num">5</div><p class="step-text">Appuyez sur <strong>« Activer mon plan »</strong></p></div>'
+    + '</div>'
+    + '<p class="support">Gardez ce code précieusement — vous pouvez également le retrouver dans le reçu Stripe envoyé par email.</p>';
 
-      <p class="support">Un problème ? Contactez-nous à <strong>support@fakturo.fr</strong></p>
-    </div>
-
-    <!-- Error state -->
-    <div id="error-state" class="error-state">
-      <div class="icon">⚠️</div>
-      <h1>Code introuvable</h1>
-      <p class="subtitle" style="margin-bottom: 24px;">
-        Votre paiement a bien été enregistré par Stripe.<br>
-        Vérifiez l'e-mail de reçu Stripe pour récupérer votre Session ID,
-        ou contactez le support.
-      </p>
-      <p class="support">Support : <strong>support@fakturo.fr</strong></p>
-    </div>
-
-  </div>
-
-  <script>
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      const code = params.get('code');
-      const plan = params.get('plan');
-
-      if (!code) {
-        document.getElementById('success-state').style.display = 'none';
-        document.getElementById('error-state').style.display = 'block';
-        return;
-      }
-
-      document.getElementById('code-display').textContent = code;
-
-      const badge = document.getElementById('plan-badge');
-      if (plan === 'starter') {
-        badge.textContent = 'Starter — 9 €/mois';
-      } else if (plan === 'pro') {
-        badge.textContent = 'Pro — 19 €/mois';
-        badge.style.background = '#fef3c7';
-        badge.style.color = '#92400e';
-      }
-    })();
-
-    function copyCode() {
-      const code = document.getElementById('code-display').textContent;
-      const btn = document.getElementById('copy-btn');
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(function () {
-          showCopied(btn);
-        }).catch(function () {
-          fallbackCopy(code, btn);
-        });
-      } else {
-        fallbackCopy(code, btn);
-      }
+  window.copyCode = function () {
+    var btn   = document.getElementById('btn-copy');
+    var label = document.getElementById('btn-label');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () {
+        showCopied(btn, label);
+      }).catch(function () {
+        fallbackCopy(code, btn, label);
+      });
+    } else {
+      fallbackCopy(code, btn, label);
     }
+  };
 
-    function fallbackCopy(text, btn) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showCopied(btn); } catch (_) {}
-      document.body.removeChild(ta);
-    }
+  function showCopied(btn, label) {
+    btn.classList.add('copied');
+    label.textContent = 'Code copié !';
+    setTimeout(function () {
+      btn.classList.remove('copied');
+      label.textContent = 'Copier le code';
+    }, 2500);
+  }
 
-    function showCopied(btn) {
-      btn.classList.add('copied');
-      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Code copié !';
-      setTimeout(function () {
-        btn.classList.remove('copied');
-        btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copier le code';
-      }, 2500);
+  function fallbackCopy(text, btn, label) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity  = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showCopied(btn, label);
+    } catch (e) {
+      alert('Copie manuelle : ' + text);
     }
-  </script>
+    document.body.removeChild(ta);
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+}());
+</script>
 </body>
 </html>
